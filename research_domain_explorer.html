@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Domain Explorer · MBBS Graduate</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f4ef;
+  --paper: #fdfcfa;
+  --ink: #1c1a17;
+  --ink2: #4a4640;
+  --ink3: #8a857d;
+  --border: #e0dbd2;
+  --border2: #cec8bd;
+
+  --c1: #1a5c4a;   /* Cancer — deep forest */
+  --c1l: #e8f2ee;
+  --c1m: #4a9078;
+
+  --c2: #2d3a7a;   /* Neuro — midnight blue */
+  --c2l: #e8ebf5;
+  --c2m: #5c6eb0;
+
+  --c3: #7a2d1a;   /* Infectious — terracotta */
+  --c3l: #f5ebe8;
+  --c3m: #b06050;
+
+  --c4: #4a2d7a;   /* Genetics — deep violet */
+  --c4l: #eee8f5;
+  --c4m: #8060b0;
+
+  --c5: #7a4a1a;   /* Cardiac — amber earth */
+  --c5l: #f5ede8;
+  --c5m: #b07840;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* Background texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 52px 24px 100px; }
+
+/* ── HEADER ── */
+.masthead {
+  text-align: center;
+  margin-bottom: 56px;
+  animation: rise 0.7s ease both;
+}
+
+.masthead-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.masthead-label::before,
+.masthead-label::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--border2);
+}
+
+.masthead h1 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.masthead h1 em {
+  font-style: italic;
+  color: var(--c1);
+}
+
+.masthead p {
+  font-size: 15px;
+  color: var(--ink2);
+  font-weight: 300;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* ── NAVIGATION TABS ── */
+.domain-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+  animation: rise 0.5s 0.1s ease both;
+}
+
+.nav-tab {
+  flex: 1;
+  min-width: 140px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--paper);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+.nav-tab .tab-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  margin-bottom: 5px;
+  opacity: 0.6;
+}
+
+.nav-tab .tab-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.nav-tab .tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 8px;
+  transition: all 0.2s;
+}
+
+.nav-tab:hover { border-color: var(--border2); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+
+.nav-tab.active-1 { border-color: var(--c1); background: var(--c1l); }
+.nav-tab.active-1 .tab-num { color: var(--c1); opacity: 1; }
+.nav-tab.active-1 .tab-dot { background: var(--c1); }
+
+.nav-tab.active-2 { border-color: var(--c2); background: var(--c2l); }
+.nav-tab.active-2 .tab-num { color: var(--c2); opacity: 1; }
+.nav-tab.active-2 .tab-dot { background: var(--c2); }
+
+.nav-tab.active-3 { border-color: var(--c3); background: var(--c3l); }
+.nav-tab.active-3 .tab-num { color: var(--c3); opacity: 1; }
+.nav-tab.active-3 .tab-dot { background: var(--c3); }
+
+.nav-tab.active-4 { border-color: var(--c4); background: var(--c4l); }
+.nav-tab.active-4 .tab-num { color: var(--c4); opacity: 1; }
+.nav-tab.active-4 .tab-dot { background: var(--c4); }
+
+.nav-tab.active-5 { border-color: var(--c5); background: var(--c5l); }
+.nav-tab.active-5 .tab-num { color: var(--c5); opacity: 1; }
+.nav-tab.active-5 .tab-dot { background: var(--c5); }
+
+/* ── DOMAIN PANEL ── */
+.domain-panel {
+  display: none;
+  animation: rise 0.35s ease both;
+}
+
+.domain-panel.active { display: block; }
+
+/* Domain hero */
+.domain-hero {
+  border-radius: 12px;
+  padding: 32px 36px;
+  margin-bottom: 28px;
+  border-left: 4px solid;
+}
+
+.domain-hero-d1 { background: var(--c1l); border-color: var(--c1); }
+.domain-hero-d2 { background: var(--c2l); border-color: var(--c2); }
+.domain-hero-d3 { background: var(--c3l); border-color: var(--c3); }
+.domain-hero-d4 { background: var(--c4l); border-color: var(--c4); }
+.domain-hero-d5 { background: var(--c5l); border-color: var(--c5); }
+
+.domain-hero-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.domain-hero h2 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+
+.domain-hero p {
+  font-size: 14.5px;
+  color: var(--ink2);
+  line-height: 1.7;
+  max-width: 680px;
+  font-weight: 300;
+}
+
+/* Section heading */
+.section-heading {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-heading span { flex: 1; height: 1px; background: var(--border); }
+
+/* ── SUBDOMAINS GRID ── */
+.subdomains-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.subdomain-card {
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+.subdomain-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+
+.sd-icon {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.sd-name {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.sd-desc {
+  font-size: 12.5px;
+  color: var(--ink2);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.sd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.sd-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+/* ── INTERDISCIPLINARY MAP ── */
+.interdisc-section { margin-bottom: 36px; }
+
+.interdisc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 620px) {
+  .interdisc-grid { grid-template-columns: 1fr; }
+  .subdomains-grid { grid-template-columns: 1fr; }
+  .domain-nav { flex-direction: column; }
+  .nav-tab { min-width: unset; }
+  .pathway-row { grid-template-columns: 1fr; }
+}
+
+.interdisc-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.ic-from {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 4px;
+}
+
+.ic-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.ic-arrow {
+  font-size: 12px;
+  color: var(--ink3);
+  margin-bottom: 8px;
+  font-family: 'DM Mono', monospace;
+}
+
+.ic-result {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+/* ── INSTITUTIONS SECTION ── */
+.institutions-section { margin-bottom: 36px; }
+
+.inst-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.inst-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.inst-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.inst-detail {
+  font-size: 11.5px;
+  color: var(--ink3);
+  line-height: 1.4;
+}
+
+/* ── PATHWAY SECTION ── */
+.pathway-section { margin-bottom: 28px; }
+
+.pathway-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.pathway-step {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  position: relative;
+}
+
+.ps-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 22px;
+  font-weight: 500;
+  opacity: 0.08;
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  line-height: 1;
+}
+
+.ps-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 6px;
+}
+
+.ps-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.ps-detail {
+  font-size: 12px;
+  color: var(--ink2);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+/* ── MBBS ADVANTAGE BOX ── */
+.advantage-box {
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-top: 28px;
+  border: 1px solid;
+}
+
+.advantage-box .adv-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.advantage-box .adv-text {
+  font-size: 14px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ── CROSSOVER PANEL (bottom of page) ── */
+.crossover-section {
+  margin-top: 52px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border);
+}
+
+.crossover-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.crossover-sub {
+  font-size: 14px;
+  color: var(--ink2);
+  margin-bottom: 28px;
+  font-weight: 300;
+}
+
+.crossover-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.cross-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.cross-domains {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.cross-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  padding: 3px 9px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.cross-plus {
+  font-size: 12px;
+  color: var(--ink3);
+  font-weight: 300;
+}
+
+.cross-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.cross-desc {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* Color domain accents for tags and pills */
+.d1-bg { background: var(--c1l); color: var(--c1); border: 1px solid var(--c1m); }
+.d2-bg { background: var(--c2l); color: var(--c2); border: 1px solid var(--c2m); }
+.d3-bg { background: var(--c3l); color: var(--c3); border: 1px solid var(--c3m); }
+.d4-bg { background: var(--c4l); color: var(--c4); border: 1px solid var(--c4m); }
+.d5-bg { background: var(--c5l); color: var(--c5); border: 1px solid var(--c5m); }
+
+.d1-adv { background: var(--c1l); border-color: var(--c1m); }
+.d1-adv .adv-label { color: var(--c1); }
+.d2-adv { background: var(--c2l); border-color: var(--c2m); }
+.d2-adv .adv-label { color: var(--c2); }
+.d3-adv { background: var(--c3l); border-color: var(--c3m); }
+.d3-adv .adv-label { color: var(--c3); }
+.d4-adv { background: var(--c4l); border-color: var(--c4m); }
+.d4-adv .adv-label { color: var(--c4); }
+.d5-adv { background: var(--c5l); border-color: var(--c5m); }
+.d5-adv .adv-label { color: var(--c5); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="masthead-label">Research Domain Explorer · MBBS Graduate</div>
+    <h1>Five Domains.<br><em>Infinite Directions.</em></h1>
+    <p>Each domain you're interested in contains multiple research tracks. Many connect to each other. Some require wet lab work, some are purely computational, some are deeply clinical. Click a domain to explore.</p>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="domain-nav">
+    <button class="nav-tab active-1" onclick="showDomain(1)">
+      <div class="tab-num">01</div>
+      <div class="tab-name">Cancer Research</div>
+      <div class="tab-dot d1-bg" style="border:none;"></div>
+    </button>
+    <button class="nav-tab" onclick="showDomain(2)">
+      <div class="tab-num">02</div>
+      <div class="tab-name">Neuroscience &amp; Neurodegeneration</div>
+      <div class="tab-dot"></div>
+    </button>
+    <button class="nav-tab" onclick="showDomain(3)">
+      <div class="tab-num">03</div>
+      <div class="tab-name">Infectious Disease</div>
+      <div class="tab-dot"></div>
+    </button>
+    <button class="nav-tab" onclick="showDomain(4)">
+      <div class="tab-num">04</div>
+      <div class="tab-name">Human Genetics</div>
+      <div class="tab-dot"></div>
+    </button>
+    <button class="nav-tab" onclick="showDomain(5)">
+      <div class="tab-num">05</div>
+      <div class="tab-name">Cardiac Health</div>
+      <div class="tab-dot"></div>
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- DOMAIN 1: CANCER -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="domain-panel active" id="domain-1">
+
+    <div class="domain-hero domain-hero-d1">
+      <div class="domain-hero-label" style="color:var(--c1)">Domain 01 · Oncology &amp; Cancer Biology</div>
+      <h2>Cancer Research</h2>
+      <p>The largest funded research domain in the world. Cancer research spans the full spectrum from molecular mechanisms at the bench to clinical trials at the bedside — and increasingly into AI, computational biology, and precision medicine. It is also the domain where an MBBS background is most immediately useful, because clinical context shapes every research question.</p>
+    </div>
+
+    <div class="section-heading">Subdomains <span></span></div>
+    <div class="subdomains-grid">
+      <div class="subdomain-card">
+        <div class="sd-icon">🧬</div>
+        <div class="sd-name">Tumour Molecular Biology</div>
+        <div class="sd-desc">Understanding how cancer cells form, grow, and evade cell death. Studies oncogenes, tumour suppressors, DNA repair mechanisms, and cell signalling pathways. Heavy wet lab — PCR, Western blots, cell culture.</div>
+        <div class="sd-tags">
+          <span class="sd-tag d1-bg">Wet Lab</span>
+          <span class="sd-tag" style="background:#f0f0f0;color:#555">Basic Science</span>
+        </div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">💉</div>
+        <div class="sd-name">Cancer Immunotherapy</div>
+        <div class="sd-desc">Engineering the immune system to fight cancer. Includes CAR-T cells, checkpoint inhibitors, tumour-infiltrating lymphocytes (TILs), and cancer vaccines. One of the fastest-moving fields in medicine today.</div>
+        <div class="sd-tags">
+          <span class="sd-tag d1-bg">Wet Lab</span>
+          <span class="sd-tag" style="background:#f0f0f0;color:#555">Translational</span>
+        </div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🖥️</div>
+        <div class="sd-name">Computational Oncology</div>
+        <div class="sd-desc">Using AI, machine learning, and bioinformatics to analyse genomic, imaging, and clinical data. Building predictive models for treatment response, survival, and drug resistance. No pipette required.</div>
+        <div class="sd-tags">
+          <span class="sd-tag d1-bg">Computational</span>
+          <span class="sd-tag" style="background:#f0f0f0;color:#555">Python/R</span>
+        </div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🎯</div>
+        <div class="sd-name">Precision Oncology &amp; Genomics</div>
+        <div class="sd-desc">Matching treatments to individual tumour genetic profiles. Whole-genome sequencing, GWAS for cancer risk, somatic mutation profiling, and pharmacogenomics. Bridge between basic science and clinical practice.</div>
+        <div class="sd-tags">
+          <span class="sd-tag d1-bg">Genomics</span>
+          <span class="sd-tag" style="background:#f0f0f0;color:#555">Translational</span>
+        </div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🔬</div>
+        <div class="sd-name">Tumour Microenvironment</div>
+        <div class="sd-desc">Studying the ecosystem around cancer cells — immune cells, blood vessels, fibroblasts, signals. Spatial transcriptomics, single-cell sequencing, and imaging techniques revealing why tumours respond or resist therapy.</div>
+        <div class="sd-tags">
+          <span class="sd-tag d1-bg">Wet Lab</span>
+          <span class="sd-tag" style="background:#f0f0f0;color:#555">Cutting Edge</span>
+        </div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">📊</div>
+        <div class="sd-name">Clinical Trials &amp; Cancer Epidemiology</div>
+        <div class="sd-desc">Designing and running trials. Studying cancer incidence, risk factors, and outcomes across populations. Statistical modelling, biostatistics, and real-world evidence. MBBS background is directly valuable here.</div>
+        <div class="sd-tags">
+          <span class="sd-tag d1-bg">Clinical</span>
+          <span class="sd-tag" style="background:#f0f0f0;color:#555">Epidemiology</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="interdisc-section">
+      <div class="section-heading">How Other Fields Feed Into Cancer Research <span></span></div>
+      <div class="interdisc-grid">
+        <div class="interdisc-card">
+          <div class="ic-from">Anatomy / Pathology background</div>
+          <div class="ic-title">→ Digital Pathology &amp; AI Pathomics</div>
+          <div class="ic-result">Using deep learning to analyse tissue slides. Identifying tumour subtypes, predicting survival, detecting microenvironmental features. Your knowledge of tissue structure becomes the training data intuition.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Physiology / Biochemistry background</div>
+          <div class="ic-title">→ Cancer Metabolism Research</div>
+          <div class="ic-result">Studying how cancer cells reprogram energy use (Warburg effect, fatty acid oxidation). MBBS biochemistry maps directly onto this. Strong pharmaceutical industry interest.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Genetics interest</div>
+          <div class="ic-title">→ Cancer Genomics &amp; Liquid Biopsy</div>
+          <div class="ic-result">Circulating tumour DNA, cell-free DNA in blood as cancer biomarkers. Early detection, monitoring treatment response. Combination of genetics + oncology creating one of the most fundable areas in translational research.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Infectious disease interest</div>
+          <div class="ic-title">→ Oncoviral Research</div>
+          <div class="ic-result">HPV→cervical cancer, EBV→lymphoma, H. pylori→gastric cancer, HBV/HCV→hepatocellular carcinoma. Understanding infection-driven carcinogenesis — directly relevant to Indian and global cancer burden.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="institutions-section">
+      <div class="section-heading">World-Leading Institutions &amp; Programmes <span></span></div>
+      <div class="inst-grid">
+        <div class="inst-card"><div class="inst-name">Francis Crick Institute</div><div class="inst-detail">London, UK · Cancer biology, tumour microenvironment, genomics · Wellcome/MRC/CRUK funded</div></div>
+        <div class="inst-card"><div class="inst-name">Cancer Research UK Cambridge</div><div class="inst-detail">Cambridge, UK · Translational cancer research · Strong PhD pipeline</div></div>
+        <div class="inst-card"><div class="inst-name">MD Anderson Cancer Center</div><div class="inst-detail">Houston, USA · World's largest cancer research institution · Extensive PhD/postdoc programs</div></div>
+        <div class="inst-card"><div class="inst-name">Broad Institute (MIT/Harvard)</div><div class="inst-detail">Boston, USA · Cancer genomics, computational oncology · Funded PhD positions</div></div>
+        <div class="inst-card"><div class="inst-name">Netherlands Cancer Institute (NKI)</div><div class="inst-detail">Amsterdam, EU · Employment-contract PhDs · Strong immunotherapy programme</div></div>
+        <div class="inst-card"><div class="inst-name">DKFZ Heidelberg</div><div class="inst-detail">Germany · German Cancer Research Center · Fully funded IMPRS-HD PhD programme</div></div>
+      </div>
+    </div>
+
+    <div class="advantage-box d1-adv">
+      <div class="adv-label">Why Her MBBS Background Is an Advantage Here</div>
+      <div class="adv-text">Cancer research suffers from a translation gap — basic science discoveries that don't understand clinical reality. An MBBS graduate who also knows molecular biology is rare and valuable. She understands staging, treatment protocols, patient selection, and what "clinically meaningful" actually means. This is exactly the profile that Wellcome Trust PhD Programmes for Health Professionals target — and cancer biology is one of their strongest themes at UK institutions.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- DOMAIN 2: NEUROSCIENCE -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="domain-panel" id="domain-2">
+
+    <div class="domain-hero domain-hero-d2">
+      <div class="domain-hero-label" style="color:var(--c2)">Domain 02 · Neuroscience &amp; Neurodegeneration</div>
+      <h2>Neuroscience &amp; Neurodegenerative Disease</h2>
+      <p>Neuroscience is arguably the most interdisciplinary field in all of biomedical research. It spans from single neurons to whole-brain systems, from molecular signalling to behaviour and cognition. Neurodegenerative diseases — Alzheimer's, Parkinson's, ALS, Huntington's — represent some of the least-solved problems in medicine, making this a field of enormous funding and scientific urgency.</p>
+    </div>
+
+    <div class="section-heading">Subdomains <span></span></div>
+    <div class="subdomains-grid">
+      <div class="subdomain-card">
+        <div class="sd-icon">⚡</div>
+        <div class="sd-name">Molecular &amp; Cellular Neuroscience</div>
+        <div class="sd-desc">How neurons function at the molecular level. Protein aggregation (amyloid, tau, alpha-synuclein), synaptic signalling, neuroinflammation, axonal transport. Core of Alzheimer's and Parkinson's research.</div>
+        <div class="sd-tags"><span class="sd-tag d2-bg">Wet Lab</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Basic Science</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🧠</div>
+        <div class="sd-name">Neuroimaging Research</div>
+        <div class="sd-desc">Using fMRI, PET, EEG, DTI to map brain structure and function. Identifying biomarkers for neurodegeneration, tracking disease progression, predicting treatment response. Combines physics, biology, and computation.</div>
+        <div class="sd-tags"><span class="sd-tag d2-bg">Imaging</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Computational</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🤖</div>
+        <div class="sd-name">Computational Neuroscience</div>
+        <div class="sd-desc">Mathematical modelling of neural circuits and brain networks. Building computer simulations of how neurons and systems behave. Increasingly merging with AI — brain-inspired computing, neural decoding. Heavy Python/MATLAB.</div>
+        <div class="sd-tags"><span class="sd-tag d2-bg">Computational</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Maths</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🧪</div>
+        <div class="sd-name">Neurogenetics &amp; Disease Modelling</div>
+        <div class="sd-desc">Genetic basis of neurodegeneration — APOE, LRRK2, C9orf72, MAPT. CRISPR models of disease in cells and animals. iPSC-derived neurons from patients. High overlap with human genetics domain.</div>
+        <div class="sd-tags"><span class="sd-tag d2-bg">Genetics</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Wet Lab</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">💊</div>
+        <div class="sd-name">Clinical Neuroscience &amp; Trials</div>
+        <div class="sd-desc">Biomarker development, clinical trial design for neurological drugs, patient stratification in Alzheimer's and Parkinson's trials. MBBS background makes you immediately competitive for clinical research coordinator and PhD roles here.</div>
+        <div class="sd-tags"><span class="sd-tag d2-bg">Clinical</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Translational</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🔗</div>
+        <div class="sd-name">Systems &amp; Cognitive Neuroscience</div>
+        <div class="sd-desc">How brain regions work together to produce perception, memory, decision-making, and behaviour. Connectomics, large-scale neural recording, cognitive testing in patients. Strong psychology-neuroscience crossover.</div>
+        <div class="sd-tags"><span class="sd-tag d2-bg">Systems</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Behaviour</span></div>
+      </div>
+    </div>
+
+    <div class="interdisc-section">
+      <div class="section-heading">Interdisciplinary Connections <span></span></div>
+      <div class="interdisc-grid">
+        <div class="interdisc-card">
+          <div class="ic-from">Neuroscience + Genetics</div>
+          <div class="ic-title">→ Neurogenomics</div>
+          <div class="ic-result">GWAS for Alzheimer's and Parkinson's risk loci. Rare variant discovery in familial neurodegeneration. The UK Biobank and Dementia Platform UK are world-leading datasets — Queen's Belfast has direct access to Northern Ireland Cohort studies.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Neuroscience + Computational Biology</div>
+          <div class="ic-title">→ AI-driven Brain Biomarker Discovery</div>
+          <div class="ic-result">Deep learning on MRI scans to detect early Alzheimer's changes years before symptoms. This is one of the most active PhD areas globally and requires no wet lab — Python and large imaging datasets.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Neuroscience + Infectious Disease</div>
+          <div class="ic-title">→ Neurotropic Infections &amp; Neuroimmunology</div>
+          <div class="ic-result">Long COVID neurological effects, viral encephalitis, neuro-HIV, cerebral malaria. Post-infectious neurodegeneration is an emerging field with major funding post-pandemic. Directly relevant to Indian infectious disease burden.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Neuroscience + Cardiac Health</div>
+          <div class="ic-title">→ Cerebrovascular Disease Research</div>
+          <div class="ic-result">Stroke, vascular dementia, small vessel disease — sitting at the intersection of cardiac and neuroscience research. Hypertension, atrial fibrillation, and brain health. High clinical relevance for an MBBS graduate.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="institutions-section">
+      <div class="section-heading">World-Leading Institutions <span></span></div>
+      <div class="inst-grid">
+        <div class="inst-card"><div class="inst-name">UK Dementia Research Institute</div><div class="inst-detail">6 UK centres · MRC funded · Cardiff, Cambridge, UCL, Edinburgh, Imperial, King's</div></div>
+        <div class="inst-card"><div class="inst-name">Karolinska Institute</div><div class="inst-detail">Stockholm, Sweden · World's strongest neuroscience faculty · Employment PhD</div></div>
+        <div class="inst-card"><div class="inst-name">Allen Institute for Brain Science</div><div class="inst-detail">Seattle, USA · Open datasets, cutting-edge neuroimaging and genomics</div></div>
+        <div class="inst-card"><div class="inst-name">Max Planck Institute for Brain Research</div><div class="inst-detail">Frankfurt, Germany · Fully funded IMPRS PhD · Computational + molecular</div></div>
+        <div class="inst-card"><div class="inst-name">Broad Institute</div><div class="inst-detail">Boston, USA · Stanley Center for Psychiatric Research · Neurogenomics</div></div>
+        <div class="inst-card"><div class="inst-name">Queen's University Belfast — Centre for Public Health</div><div class="inst-detail">Her own institution · NIASC cohort · Neurodegenerative disease epidemiology</div></div>
+      </div>
+    </div>
+
+    <div class="advantage-box d2-adv">
+      <div class="adv-label">Why Her MBBS Background Is an Advantage Here</div>
+      <div class="adv-text">Neurodegenerative disease research desperately needs people who understand clinical phenotypes — what early Parkinson's actually looks like, how Alzheimer's is staged clinically, what distinguishes vascular from frontotemporal dementia. She can read clinical notes, understand patient experience, and design clinically meaningful studies. This is rare in computational or basic neuroscience labs. It also opens direct PhD eligibility for NIHR-funded clinical neuroscience positions, which require a medical degree.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- DOMAIN 3: INFECTIOUS DISEASE -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="domain-panel" id="domain-3">
+
+    <div class="domain-hero domain-hero-d3">
+      <div class="domain-hero-label" style="color:var(--c3)">Domain 03 · Infectious Disease Research</div>
+      <h2>Infectious Disease Research</h2>
+      <p>Infectious disease research experienced a massive global funding surge post-COVID-19 and has not slowed down. It uniquely combines microbiology, immunology, epidemiology, genomics, and global health — making it one of the most versatile domains for an MBBS graduate who grew up in India, where the infectious disease burden is directly visible. Her clinical background gives this domain exceptional grounding.</p>
+    </div>
+
+    <div class="section-heading">Subdomains <span></span></div>
+    <div class="subdomains-grid">
+      <div class="subdomain-card">
+        <div class="sd-icon">🦠</div>
+        <div class="sd-name">Host-Pathogen Interaction</div>
+        <div class="sd-desc">How microbes invade, evade immunity, and cause disease at the molecular level. Bacterial virulence factors, viral replication strategies, parasite immune evasion. Core wet lab microbiology and cell biology.</div>
+        <div class="sd-tags"><span class="sd-tag d3-bg">Wet Lab</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Microbiology</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🗺️</div>
+        <div class="sd-name">Genomic Epidemiology &amp; Surveillance</div>
+        <div class="sd-desc">Tracking pathogen spread using whole-genome sequencing. Phylogenetics, transmission networks, outbreak detection. The COVID-19 pandemic made this a globally critical skill. Primarily computational — BEAST, phylogenetic tools, Python.</div>
+        <div class="sd-tags"><span class="sd-tag d3-bg">Computational</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Genomics</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">💊</div>
+        <div class="sd-name">Antimicrobial Resistance (AMR)</div>
+        <div class="sd-desc">One of the WHO's top global health threats. Understanding how bacteria acquire resistance genes, tracking MDR strains, developing new antibiotics and alternative strategies. Huge UK government and Wellcome funding post-2024.</div>
+        <div class="sd-tags"><span class="sd-tag d3-bg">Wet Lab</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Policy Impact</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🛡️</div>
+        <div class="sd-name">Vaccinology &amp; Immunology</div>
+        <div class="sd-desc">Designing and testing vaccines, understanding immune memory, adjuvant development, mucosal immunity. mRNA vaccine technology revolution opened enormous new avenues. Combination of wet lab and clinical trial design.</div>
+        <div class="sd-tags"><span class="sd-tag d3-bg">Immunology</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Translational</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🌍</div>
+        <div class="sd-name">Global Health &amp; Tropical Diseases</div>
+        <div class="sd-desc">TB, malaria, dengue, leishmaniasis, NTDs — diseases that disproportionately affect low-income countries. Clinical trial design in resource-limited settings, health systems research, disease burden modelling. MBBS from India is a credential here.</div>
+        <div class="sd-tags"><span class="sd-tag d3-bg">Global Health</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Clinical</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🔢</div>
+        <div class="sd-name">Mathematical &amp; Computational Modelling</div>
+        <div class="sd-desc">SIR/SEIR models, transmission dynamics, intervention modelling. Predicting outbreak trajectories, evaluating vaccine roll-out strategies. Statistics, R/Python, and epidemiological theory. Saw explosive growth post-COVID.</div>
+        <div class="sd-tags"><span class="sd-tag d3-bg">Computational</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Epidemiology</span></div>
+      </div>
+    </div>
+
+    <div class="interdisc-section">
+      <div class="section-heading">Interdisciplinary Connections <span></span></div>
+      <div class="interdisc-grid">
+        <div class="interdisc-card">
+          <div class="ic-from">Infectious Disease + Genetics</div>
+          <div class="ic-title">→ Host Genetic Susceptibility</div>
+          <div class="ic-result">Why do some people get severe COVID-19 and others don't? Why is TB susceptibility partially genetic? GWAS of infectious disease outcomes — HLA associations, rare variant analysis in severe infection cohorts. Overlap with human genetics domain.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Infectious Disease + Cancer</div>
+          <div class="ic-title">→ Infection-Driven Cancer</div>
+          <div class="ic-result">HPV, EBV, H. pylori, HBV/HCV as carcinogens. In India this is especially relevant: oral cancer (tobacco/HPV), cervical cancer (HPV), hepatocellular carcinoma (HBV). Research into prevention, early detection, and therapeutic strategies sits at this exact crossover.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Infectious Disease + Neuroscience</div>
+          <div class="ic-title">→ Neurotropic Infections</div>
+          <div class="ic-result">Japanese encephalitis, cerebral malaria, neuro-TB, long COVID neurological effects. Emerging field with strong Indian disease relevance and growing Wellcome Trust funding for low-and-middle-income country research.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Infectious Disease + Computational Biology</div>
+          <div class="ic-title">→ AI-Driven Diagnostics</div>
+          <div class="ic-result">Machine learning for rapid pathogen identification, resistance prediction from genomic sequences, point-of-care diagnostic development. One of the most fundable areas in global health research post-2020. No wet lab required for many positions.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="institutions-section">
+      <div class="section-heading">World-Leading Institutions <span></span></div>
+      <div class="inst-grid">
+        <div class="inst-card"><div class="inst-name">Wellcome Sanger Institute</div><div class="inst-detail">Cambridge, UK · Genomic epidemiology, AMR, pathogen genomics · PhD programme</div></div>
+        <div class="inst-card"><div class="inst-name">London School of Hygiene &amp; Tropical Medicine</div><div class="inst-detail">London, UK · Global infectious disease · Strong Indian alumni network</div></div>
+        <div class="inst-card"><div class="inst-name">Institut Pasteur</div><div class="inst-detail">Paris, France · Infectious disease, virology · Funded PhD positions</div></div>
+        <div class="inst-card"><div class="inst-name">NIH National Institute of Allergy &amp; Infectious Diseases</div><div class="inst-detail">Bethesda, USA · Visiting Fellow programme — no USMLE required</div></div>
+        <div class="inst-card"><div class="inst-name">Bernhard Nocht Institute</div><div class="inst-detail">Hamburg, Germany · Tropical medicine, NTDs · Employment-contract PhD</div></div>
+        <div class="inst-card"><div class="inst-name">Queen's Centre for Experimental Medicine</div><div class="inst-detail">Belfast, UK · Her institution · Active infectious disease research groups</div></div>
+      </div>
+    </div>
+
+    <div class="advantage-box d3-adv">
+      <div class="adv-label">Why Her MBBS Background Is a Unique Advantage Here</div>
+      <div class="adv-text">She grew up and trained in India — a country with one of the world's most complex and diverse infectious disease burdens: TB, dengue, malaria, drug-resistant infections, enteric fever, vector-borne NTDs. That lived and clinical context is something no European or American PhD student has. For global health infectious disease research, her background is not just helpful — it is a distinct research asset. Wellcome Trust and the Gates Foundation specifically fund researchers with low-and-middle-income country backgrounds working on global disease priorities.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- DOMAIN 4: GENETICS -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="domain-panel" id="domain-4">
+
+    <div class="domain-hero domain-hero-d4">
+      <div class="domain-hero-label" style="color:var(--c4)">Domain 04 · Human Genetics &amp; Genomics</div>
+      <h2>Human Genetics — Genetic-Based Disorders</h2>
+      <p>Human genetics is undergoing a revolution. Whole-genome sequencing now costs less than £200. Biobanks contain genetic data from millions of people. CRISPR gene editing is entering clinical trials. For an MBBS graduate, this field sits directly at the intersection of molecular biology and medicine — every genetic disease has a clinical phenotype she already knows. It is also deeply computational, making it accessible without needing extensive wet lab training.</p>
+    </div>
+
+    <div class="section-heading">Subdomains <span></span></div>
+    <div class="subdomains-grid">
+      <div class="subdomain-card">
+        <div class="sd-icon">🧬</div>
+        <div class="sd-name">Rare Disease Genetics</div>
+        <div class="sd-desc">Identifying causative mutations in rare Mendelian disorders using WGS, WES, and family studies. Clinical genetics, variant interpretation, phenotyping. MBBS background invaluable for understanding disease presentations. Rapid WGS now changing neonatal care.</div>
+        <div class="sd-tags"><span class="sd-tag d4-bg">Clinical</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Translational</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🌐</div>
+        <div class="sd-name">Population Genetics &amp; GWAS</div>
+        <div class="sd-desc">Genome-wide association studies linking genetic variants to complex diseases (diabetes, hypertension, schizophrenia). Biobank analyses — UK Biobank, All of Us, GenomicsEngland. Almost entirely computational. R, Python, PLINK.</div>
+        <div class="sd-tags"><span class="sd-tag d4-bg">Computational</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Biostatistics</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">✂️</div>
+        <div class="sd-name">Gene Therapy &amp; CRISPR</div>
+        <div class="sd-desc">Correcting disease-causing mutations using viral vectors, base editing, and prime editing. Clinical trials now exist for sickle cell, thalassaemia, Duchenne MD, and rare liver diseases. Combining wet lab molecular work with clinical translation.</div>
+        <div class="sd-tags"><span class="sd-tag d4-bg">Wet Lab</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Clinical Trials</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">💊</div>
+        <div class="sd-name">Pharmacogenomics</div>
+        <div class="sd-desc">How genetic variation affects drug response, toxicity, and metabolism. Warfarin dosing, HLA-restricted drug hypersensitivity, TPMT and azathioprine. Directly applicable in clinical medicine and drug development. Strong industry interest.</div>
+        <div class="sd-tags"><span class="sd-tag d4-bg">Translational</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Industry</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🔬</div>
+        <div class="sd-name">Epigenomics &amp; Gene Regulation</div>
+        <div class="sd-desc">How gene expression is controlled without changing DNA sequence — methylation, chromatin remodelling, non-coding RNA. Understanding why genetically identical people develop different diseases. Rapidly expanding toolkit: ATAC-seq, ChIP-seq, Hi-C.</div>
+        <div class="sd-tags"><span class="sd-tag d4-bg">Wet Lab</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Basic Science</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🤖</div>
+        <div class="sd-name">Computational Genomics &amp; AI</div>
+        <div class="sd-desc">Machine learning on genomic data — variant classification, protein structure prediction (AlphaFold-type approaches), multi-omics integration. Knowledge graph GWAS tools. No wet lab required. Python, deep learning frameworks. Fastest-growing area.</div>
+        <div class="sd-tags"><span class="sd-tag d4-bg">Computational</span><span class="sd-tag" style="background:#f0f0f0;color:#555">AI/ML</span></div>
+      </div>
+    </div>
+
+    <div class="interdisc-section">
+      <div class="section-heading">Interdisciplinary Connections <span></span></div>
+      <div class="interdisc-grid">
+        <div class="interdisc-card">
+          <div class="ic-from">Genetics + Cardiac Health</div>
+          <div class="ic-title">→ Cardiac Genetics</div>
+          <div class="ic-result">Inherited cardiomyopathies (HCM, DCM, ARVC), channelopathies (Long QT, Brugada), familial hypercholesterolaemia. Genetic testing in cardiology clinics is now standard. Research combines variant interpretation, functional studies, and clinical phenotyping.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Genetics + Neuroscience</div>
+          <div class="ic-title">→ Neurogenetics</div>
+          <div class="ic-result">GWAS for Alzheimer's, Parkinson's, ALS, epilepsy. iPSC-derived neurons from patients carrying disease mutations. This is one of the most-funded intersections in biomedical research globally — Wellcome, MRC, NIH all prioritise it.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Genetics + Cancer</div>
+          <div class="ic-title">→ Cancer Genetics &amp; Hereditary Risk</div>
+          <div class="ic-result">BRCA1/2, Lynch syndrome, familial cancer syndromes — clinical genetics with direct patient impact. Also somatic mutation profiling in tumours, liquid biopsy, polygenic risk scores for cancer prediction. Strong translational pipeline.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Genetics + Infectious Disease</div>
+          <div class="ic-title">→ Immunogenomics</div>
+          <div class="ic-result">HLA genetics and infection susceptibility. Why do some populations have higher rates of severe disease? Population-specific genetic risk for TB, HIV progression, COVID-19. Particularly relevant for South Asian population genetics — an underrepresented area.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="institutions-section">
+      <div class="section-heading">World-Leading Institutions <span></span></div>
+      <div class="inst-grid">
+        <div class="inst-card"><div class="inst-name">Wellcome Sanger Institute</div><div class="inst-detail">Cambridge, UK · Largest genomics institute in Europe · PhD programme</div></div>
+        <div class="inst-card"><div class="inst-name">Broad Institute</div><div class="inst-detail">Boston, USA · Human genetics, CRISPR, multi-omics · Flagship funded PhD</div></div>
+        <div class="inst-card"><div class="inst-name">Genomics England</div><div class="inst-detail">London, UK · 100,000 Genomes Project · Rare disease genetics</div></div>
+        <div class="inst-card"><div class="inst-name">EMBL-EBI</div><div class="inst-detail">Hinxton, UK · Bioinformatics, genomic data resources · PhD fellowships</div></div>
+        <div class="inst-card"><div class="inst-name">deCODE Genetics / Amgen</div><div class="inst-detail">Iceland · Population genetics, disease risk · Unique population cohort</div></div>
+        <div class="inst-card"><div class="inst-name">Max Planck Institute for Molecular Genetics</div><div class="inst-detail">Berlin, Germany · Human genetics, gene regulation · Employment PhD</div></div>
+      </div>
+    </div>
+
+    <div class="advantage-box d4-adv">
+      <div class="adv-label">Why Her MBBS Background Is an Advantage Here</div>
+      <div class="adv-text">Human genetics research has a chronic shortage of people who can interpret clinical phenotypes accurately. Variant classification (is this variant pathogenic?) requires knowing what the disease actually looks like clinically — something a genetics bioinformatician without medical training struggles with. She can read a patient's notes, understand a disease phenotype from first principles, and translate that into research design. For rare disease genetics and clinical genomics PhD positions, a medical degree is often listed as a preferred qualification. This is genuinely differentiating.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- DOMAIN 5: CARDIAC -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="domain-panel" id="domain-5">
+
+    <div class="domain-hero domain-hero-d5">
+      <div class="domain-hero-label" style="color:var(--c5)">Domain 05 · Cardiovascular Research</div>
+      <h2>Cardiac Health Research</h2>
+      <p>Cardiovascular disease remains the world's leading cause of death. Cardiac research is one of the best-funded domains in biomedical science — the British Heart Foundation alone funds over £100m per year in UK research. It spans from the molecular biology of heart muscle cells to massive population cohort studies. For an MBBS graduate, the cardiac domain is particularly accessible because the clinical phenotypes are well-defined and the translation from basic science to patient benefit is relatively direct.</p>
+    </div>
+
+    <div class="section-heading">Subdomains <span></span></div>
+    <div class="subdomains-grid">
+      <div class="subdomain-card">
+        <div class="sd-icon">❤️</div>
+        <div class="sd-name">Cardiac Molecular Biology</div>
+        <div class="sd-desc">Mechanisms of heart failure, cardiomyocyte biology, fibrosis, hypertrophy, myocardial infarction at the cellular level. Ion channel biology, excitation-contraction coupling, calcium signalling. Core wet lab bench research.</div>
+        <div class="sd-tags"><span class="sd-tag d5-bg">Wet Lab</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Basic Science</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🔬</div>
+        <div class="sd-name">Cardiovascular Imaging Research</div>
+        <div class="sd-desc">Advanced echocardiography, cardiac MRI, CT coronary angiography, nuclear cardiology. AI analysis of imaging data, automated measurements, early detection of subclinical disease. Strong computational component growing rapidly.</div>
+        <div class="sd-tags"><span class="sd-tag d5-bg">Imaging</span><span class="sd-tag" style="background:#f0f0f0;color:#555">AI/Computational</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🧬</div>
+        <div class="sd-name">Cardiac Genetics</div>
+        <div class="sd-desc">Inherited cardiomyopathies (HCM, DCM, ARVC, LVNC), channelopathies (Long QT, Brugada, CPVT), familial hypercholesterolaemia. CRISPR in cardiac disease models. Gene therapy clinical trials ongoing for several conditions.</div>
+        <div class="sd-tags"><span class="sd-tag d5-bg">Genetics</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Translational</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">📊</div>
+        <div class="sd-name">Cardiovascular Epidemiology</div>
+        <div class="sd-desc">Risk factor analysis, population cohort studies, outcomes research. UK Biobank cardiac phenotyping. Polygenic risk scores for coronary artery disease. Identifying prevention targets in large datasets. Primarily R/Python statistical analysis.</div>
+        <div class="sd-tags"><span class="sd-tag d5-bg">Epidemiology</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Computational</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">🔄</div>
+        <div class="sd-name">Cardiac Regeneration &amp; Stem Cells</div>
+        <div class="sd-desc">Can the heart repair itself? iPSC-derived cardiomyocytes, cardiac progenitor cells, organoids, tissue engineering. One of the most ambitious frontiers in cardiovascular research. Strong basic science focus with long translational timeline.</div>
+        <div class="sd-tags"><span class="sd-tag d5-bg">Wet Lab</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Stem Cells</span></div>
+      </div>
+      <div class="subdomain-card">
+        <div class="sd-icon">💊</div>
+        <div class="sd-name">Clinical Cardiology Trials</div>
+        <div class="sd-desc">Heart failure (SGLT2 inhibitors, FINEARTS), hypertrophic cardiomyopathy (SEQUOIA-HCM), cardiac amyloid (HELIOS-B) — multiple major trials active in 2024–25. Trial design, biomarker endpoints, patient selection. MBBS background directly relevant.</div>
+        <div class="sd-tags"><span class="sd-tag d5-bg">Clinical</span><span class="sd-tag" style="background:#f0f0f0;color:#555">Trials</span></div>
+      </div>
+    </div>
+
+    <div class="interdisc-section">
+      <div class="section-heading">Interdisciplinary Connections <span></span></div>
+      <div class="interdisc-grid">
+        <div class="interdisc-card">
+          <div class="ic-from">Cardiac + Computational Biology</div>
+          <div class="ic-title">→ Digital Cardiology &amp; AI</div>
+          <div class="ic-result">AI on ECGs, echocardiograms, and MRIs — detecting early cardiomyopathy, predicting arrhythmias, automated risk stratification. One of the most commercially and academically active spaces in cardiology research. Apple Watch ECG has created enormous real-world datasets.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Cardiac + Genetics</div>
+          <div class="ic-title">→ Inherited Cardiac Conditions</div>
+          <div class="ic-result">ICC genetics — genotype-phenotype correlations, penetrance, expressivity. Cascade screening in families. CRISPR modelling of cardiomyopathy variants. Queen's Belfast Centre for Cancer Research and Cell Biology has crossover into cardiac genetics.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Cardiac + Neuroscience</div>
+          <div class="ic-title">→ Cardio-Cerebrovascular Research</div>
+          <div class="ic-result">Atrial fibrillation and stroke, heart failure and cognitive decline, vascular dementia. The heart-brain axis is an increasingly recognised research domain with joint funding from BHF and UK DRI. Multidisciplinary PhD programs specifically targeting this interface.</div>
+        </div>
+        <div class="interdisc-card">
+          <div class="ic-from">Cardiac + Infectious Disease</div>
+          <div class="ic-title">→ Infection-Driven Cardiac Disease</div>
+          <div class="ic-result">Rheumatic heart disease (post-streptococcal), COVID myocarditis, Chagas disease, infective endocarditis pathogenesis. In India, rheumatic heart disease remains a major burden. Research at this crossover has direct global health significance and Wellcome funding interest.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="institutions-section">
+      <div class="section-heading">World-Leading Institutions <span></span></div>
+      <div class="inst-grid">
+        <div class="inst-card"><div class="inst-name">British Heart Foundation Centres</div><div class="inst-detail">UK-wide · £100m+ annual research funding · PhD studentships across UK universities</div></div>
+        <div class="inst-card"><div class="inst-name">Wellcome Centre for Human Genetics</div><div class="inst-detail">Oxford, UK · Cardiac genetics, genomics · Strong PhD programme</div></div>
+        <div class="inst-card"><div class="inst-name">National Heart, Lung, and Blood Institute (NHLBI)</div><div class="inst-detail">NIH, USA · Visiting Fellow positions · No USMLE required</div></div>
+        <div class="inst-card"><div class="inst-name">Hubrecht Institute</div><div class="inst-detail">Utrecht, Netherlands · Cardiac regeneration, development · Employment PhD</div></div>
+        <div class="inst-card"><div class="inst-name">Karolinska — Dept of Medicine</div><div class="inst-detail">Stockholm, Sweden · Cardiovascular epidemiology · Biobank access · Employment PhD</div></div>
+        <div class="inst-card"><div class="inst-name">Queen's Wellcome-Wolfson Institute</div><div class="inst-detail">Belfast, UK · Her own institution · Cardiovascular and metabolic disease research groups</div></div>
+      </div>
+    </div>
+
+    <div class="advantage-box d5-adv">
+      <div class="adv-label">Why Her MBBS Background Is an Advantage Here</div>
+      <div class="adv-text">Cardiac research has a strong clinical translation focus — the BHF specifically funds research that moves from bench to bedside. An MBBS graduate who understands clinical cardiology — ECG interpretation, heart failure management, arrhythmia recognition — brings genuine added value to a lab focused on translational questions. For clinical cardiology trials research, a medical degree is often preferred or required. Her background also opens Academic Clinical Fellow positions within NHS cardiology departments with protected research time — a unique pathway unavailable to pure science graduates.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CROSSOVER SECTION -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="crossover-section">
+    <div class="masthead-label" style="justify-content:flex-start;margin-bottom:12px;">Where Her Domains Intersect</div>
+    <div class="crossover-title">High-Value Convergence Zones</div>
+    <div class="crossover-sub">The most fundable and career-defining research often happens at the edges of two domains — not in the centre of one. These convergence points are specifically relevant given her five interests.</div>
+
+    <div class="crossover-grid">
+      <div class="cross-card">
+        <div class="cross-domains">
+          <span class="cross-pill d1-bg">Cancer</span>
+          <span class="cross-plus">+</span>
+          <span class="cross-pill d4-bg">Genetics</span>
+        </div>
+        <div class="cross-title">Cancer Genomics &amp; Liquid Biopsy</div>
+        <div class="cross-desc">Somatic mutation profiling, hereditary cancer risk, ctDNA in blood as an early detection biomarker. One of the most-funded translational research areas globally. CRUK, Wellcome, and NIH all prioritise this.</div>
+      </div>
+      <div class="cross-card">
+        <div class="cross-domains">
+          <span class="cross-pill d2-bg">Neuro</span>
+          <span class="cross-plus">+</span>
+          <span class="cross-pill d4-bg">Genetics</span>
+        </div>
+        <div class="cross-title">Neurogenomics &amp; Dementia Genetics</div>
+        <div class="cross-desc">GWAS for Alzheimer's, iPSC-neuronal models of neurodegeneration, rare variant discovery in familial cases. UK Dementia Research Institute has PhD positions specifically targeting this interface. Huge Wellcome and MRC investment.</div>
+      </div>
+      <div class="cross-card">
+        <div class="cross-domains">
+          <span class="cross-pill d3-bg">Infectious</span>
+          <span class="cross-plus">+</span>
+          <span class="cross-pill d4-bg">Genetics</span>
+        </div>
+        <div class="cross-title">Host Genetics of Infection</div>
+        <div class="cross-desc">Why do some people get severe disease and others don't? HLA associations, rare variant analysis in severe infection, TB susceptibility genetics. South Asian population genetics is underrepresented — she could contribute uniquely here.</div>
+      </div>
+      <div class="cross-card">
+        <div class="cross-domains">
+          <span class="cross-pill d5-bg">Cardiac</span>
+          <span class="cross-plus">+</span>
+          <span class="cross-pill d2-bg">Neuro</span>
+        </div>
+        <div class="cross-title">Cardio-Cerebrovascular Axis</div>
+        <div class="cross-desc">AF and stroke, heart failure and cognitive decline, vascular dementia. Joint BHF and UKDRI funding. Multidisciplinary PhD programs at UCL, Edinburgh, and Oxford specifically targeting this. High clinical relevance.</div>
+      </div>
+      <div class="cross-card">
+        <div class="cross-domains">
+          <span class="cross-pill d3-bg">Infectious</span>
+          <span class="cross-plus">+</span>
+          <span class="cross-pill d1-bg">Cancer</span>
+        </div>
+        <div class="cross-title">Oncovirology &amp; Infection-Driven Cancer</div>
+        <div class="cross-desc">HPV, EBV, H. pylori, HBV/HCV as carcinogens. Directly relevant to India's cancer burden. Prevention, early detection, and immune mechanisms. Strong WHO and IARC global health funding angle.</div>
+      </div>
+      <div class="cross-card">
+        <div class="cross-domains">
+          <span class="cross-pill d1-bg">Cancer</span>
+          <span class="cross-plus">+</span>
+          <span class="cross-pill d2-bg">Neuro</span>
+        </div>
+        <div class="cross-title">Neuro-Oncology</div>
+        <div class="cross-desc">Brain tumours (glioblastoma, medulloblastoma), CNS metastases, blood-brain barrier drug delivery. Small but highly specialised field combining tumour biology with neuroscience. Strong patient advocacy funding (Brain Tumour Research in UK).</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const colors = ['', 'active-1', 'active-2', 'active-3', 'active-4', 'active-5'];
+
+  function showDomain(n) {
+    // Hide all panels
+    document.querySelectorAll('.domain-panel').forEach(p => p.classList.remove('active'));
+    // Remove all active states from tabs
+    document.querySelectorAll('.nav-tab').forEach((t, i) => {
+      colors.slice(1).forEach(c => t.classList.remove(c));
+      // Reset dot color
+      const dot = t.querySelector('.tab-dot');
+      if (dot) { dot.style.background = ''; dot.style.border = ''; }
+    });
+
+    // Show selected panel
+    document.getElementById('domain-' + n).classList.add('active');
+
+    // Activate selected tab
+    const tabs = document.querySelectorAll('.nav-tab');
+    tabs[n-1].classList.add('active-' + n);
+
+    // Scroll to top of panel
+    document.getElementById('domain-' + n).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Set initial dot colors
+  document.querySelectorAll('.nav-tab').forEach((tab, i) => {
+    const dot = tab.querySelector('.tab-dot');
+    const colors = ['#4a9078','#5c6eb0','#b06050','#8060b0','#b07840'];
+    if (dot && i < colors.length) dot.style.background = colors[i];
+  });
+</script>
+</body>
+</html>
